@@ -510,6 +510,7 @@ The following table lists the configurable parameters of the Puppetserver chart 
 | `puppetdb.service.type` | define `spec.type` for the puppetdb service | `ClusterIP` |
 | `puppetdb.service.annotations` | puppetdb service annotations | `` |
 | `puppetdb.service.labels` | puppetdb service labels | `` |
+| `puppetdb.service.enableHttp` | allow unauthenticated traffic over plaintext on port 8080 | `false` |
 | `puppetdb.service.loadBalancerIP` | define a fixed IP for the loadBalancerIP service | `` |
 | `puppetdb.service.clusterIP` | define a fixed IP for the ClusterIP service | `` |
 | `puppetdb.updateStrategy` | puppetdb update strategy | `Recreate` |
