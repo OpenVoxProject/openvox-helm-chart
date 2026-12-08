@@ -834,6 +834,8 @@ puppetdb:
   service:
     ## The LB type (network protocol) for some cloud providers must be set here.
     type: ClusterIP
+    ## Port 8080 is both unauthenticated and unencrypted
+    enableHttp: false
     ## Exemplary annotations for few cloud providers
     annotations: {}
     #  service.beta.kubernetes.io/aws-load-balancer-internal: "true"
