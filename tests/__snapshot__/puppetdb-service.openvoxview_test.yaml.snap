@@ -14,9 +14,6 @@ should expose openvoxview port when enabled:
       namespace: puppet
     spec:
       ports:
-        - name: pdb-http
-          port: 8080
-          targetPort: pdb-http
         - name: pdb-https
           port: 8081
           targetPort: pdb-https
