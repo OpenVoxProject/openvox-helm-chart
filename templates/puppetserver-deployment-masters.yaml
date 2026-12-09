@@ -607,6 +607,10 @@ spec:
       {{- end }}
       securityContext:
         fsGroup: 64604   # "puppet" GID
+        # The openvoxserver image is built for "USER puppet:0" and keeps its directories writable by GID 0 only.
+        # Kubernetes ignores the group of an image's USER, so the server would otherwise run without GID 0.
+        supplementalGroups:
+          - 0
       volumes:
         {{- if (not .Values.puppetserver.compilers.enabled) }}
         - name: puppet-code-storage

@@ -152,6 +152,8 @@ manifest should match snapshot:
                   subPath: site.pp
           securityContext:
             fsGroup: 64604
+            supplementalGroups:
+              - 0
           volumes:
             - configMap:
                 name: puppetserver-manifests-config
