@@ -1,0 +1,41 @@
+suite: test puppetserver pod group ids
+release:
+  name: puppetserver
+  namespace: puppet
+set:
+  puppetserver.puppeturl: https://github.com/example/control-repo.git
+tests:
+  - it: should give the masters GID 0 as a supplemental group, which the openvoxserver image needs
+    template: puppetserver-deployment-masters.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.securityContext.supplementalGroups
+          value: [0]
+      - equal:
+          path: spec.template.spec.securityContext.fsGroup
+          value: 64604
+      - notExists:
+          path: spec.template.spec.containers[0].securityContext.runAsGroup
+  - it: should give statefulset compilers GID 0 as a supplemental group
+    template: puppetserver-statefulset-compilers.yaml
+    set:
+      puppetserver.compilers.enabled: true
+    asserts:
+      - equal:
+          path: spec.template.spec.securityContext.supplementalGroups
+          value: [0]
+      - equal:
+          path: spec.template.spec.securityContext.fsGroup
+          value: 64604
+  - it: should give deployment compilers GID 0 as a supplemental group
+    template: puppetserver-deployment-compilers.yaml
+    set:
+      puppetserver.compilers.enabled: true
+      puppetserver.compilers.kind: Deployment
+    asserts:
+      - equal:
+          path: spec.template.spec.securityContext.supplementalGroups
+          value: [0]
+      - equal:
+          path: spec.template.spec.securityContext.fsGroup
+          value: 64604
